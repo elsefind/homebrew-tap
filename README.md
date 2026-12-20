@@ -1,16 +1,16 @@
 # homebrew-tap
 
-Homebrew tap for [dir2mcp](https://github.com/Dirstral/dir2mcp) — index any local directory and serve it as a private MCP knowledge server.
+Elsefind Homebrew tap for [dir2mcp](https://github.com/elsefind/dir2mcp) — index any local directory and serve it as a private MCP knowledge server.
 
 ## Install
 
 ```sh
-brew tap Dirstral/tap
-brew trust dirstral/tap
+brew tap elsefind/tap
+brew trust elsefind/tap
 ```
 
 The `brew trust` step is required. Homebrew 6 and later refuse to load formulae
-from an untrusted third-party tap, and `brew install dirstral/tap/dir2mcp` reads
+from an untrusted third-party tap, and `brew install elsefind/tap/dir2mcp` reads
 the sibling `dir2mcp-full` formula while resolving, so **the lean install fails
 too** without it (#42). Older Homebrew has no `trust` subcommand and needs
 nothing here.
@@ -52,7 +52,9 @@ Both numbers are the same tree; Linux carries much larger native wheels. The
 bulk is an isolated Python 3.12 environment with docling, torch, torchvision,
 scipy and shapely. Choose the lean track unless you need document extraction.
 
-Install the interactive TUI client:
+The historical `dirstral` formula installs the pre-split terminal client.
+For federated search, [build the Elsefind CLI from source](https://github.com/elsefind/elsefind-cli#build-from-source).
+To install the older client, run
 
 ```sh
 brew install dirstral
@@ -104,4 +106,4 @@ brew upgrade dirstral
 
 ## Source
 
-Releases are built and published automatically by [GoReleaser](https://goreleaser.com) from the [dir2mcp](https://github.com/Dirstral/dir2mcp) repository on every version tag.
+Releases are built and published automatically by [GoReleaser](https://goreleaser.com) from the [dir2mcp](https://github.com/elsefind/dir2mcp) repository on every version tag.

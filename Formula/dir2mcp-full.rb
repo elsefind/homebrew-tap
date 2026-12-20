@@ -3,7 +3,7 @@
 
 class Dir2mcpFull < Formula
   desc "Deploy local directories as an MCP server with bundled Docling runtime"
-  homepage "https://github.com/dirstral/dir2mcp"
+  homepage "https://github.com/elsefind/dir2mcp"
   license "MIT"
 
   depends_on "rust" => :build
@@ -175,7 +175,7 @@ class Dir2mcpFull < Formula
     depends_on "theora"
 
     if Hardware::CPU.intel?
-      url "https://github.com/dirstral/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_darwin_amd64.tar.gz"
+      url "https://github.com/elsefind/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_darwin_amd64.tar.gz"
       sha256 "5a72a73233fce0adeae0ddcf7b1a47fae36b1582af43303159caaef3c9a9c73d"
 
       define_method(:install) do
@@ -184,7 +184,7 @@ class Dir2mcpFull < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dirstral/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_darwin_arm64.tar.gz"
+      url "https://github.com/elsefind/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_darwin_arm64.tar.gz"
       sha256 "ead2bade66de7bf8a353f0308314d310dcd3311b419580304c72c58f8973e65c"
 
       define_method(:install) do
@@ -202,7 +202,7 @@ class Dir2mcpFull < Formula
     depends_on "spatialindex"
 
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dirstral/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_linux_amd64.tar.gz"
+      url "https://github.com/elsefind/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_linux_amd64.tar.gz"
       sha256 "62b50779ae0968aa1fc39f1d4e6cc02172f22e51afa30e98b027ee135b7cca3f"
       define_method(:install) do
         libexec.install "dir2mcp"
@@ -210,7 +210,7 @@ class Dir2mcpFull < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dirstral/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_linux_arm64.tar.gz"
+      url "https://github.com/elsefind/dir2mcp/releases/download/v0.11.5/dir2mcp_0.11.5_linux_arm64.tar.gz"
       sha256 "4f3823cf1f9414259da718ed7cd8c9b2f3aa5b3d8594348010047ef76e520eae"
       define_method(:install) do
         libexec.install "dir2mcp"
@@ -478,7 +478,7 @@ class Dir2mcpFull < Formula
     # Exercise the docling runtime (imports torch/torchvision/transformers), not
     # just --help, so an ABI-broken venv fails the test instead of shipping.
     assert_match "Docling version", shell_output("#{libexec}/docling-venv/bin/docling --version 2>&1")
-    # Guard the dirstral/dir2mcp#371 regression deterministically (no model
+    # Guard the elsefind/dir2mcp#371 regression deterministically (no model
     # download / inference): docling's layout model is an rt_detr_v2 checkpoint,
     # so the pinned transformers MUST recognize that architecture. transformers
     # 4.46.3 did not -> docling crashed on every PDF. Far cheaper and less flaky
