@@ -18,14 +18,14 @@ jobs:
 
       - name: Tap local checkout
         run: |
-          brew untap dirstral/tap || true
-          brew tap dirstral/tap "$GITHUB_WORKSPACE"
+          brew untap elsefind/tap || true
+          brew tap elsefind/tap "$GITHUB_WORKSPACE"
           # Homebrew now refuses to load formulae from non-official taps
           # unless they are explicitly trusted. Older runner images may not
           # have `brew trust` yet, so fall back to disabling the requirement
           # for the rest of the job on those images.
           if brew help trust >/dev/null 2>&1; then
-            brew trust dirstral/tap
+            brew trust elsefind/tap
           else
             echo "HOMEBREW_NO_REQUIRE_TAP_TRUST=1" >> "$GITHUB_ENV"
           fi
@@ -42,7 +42,7 @@ jobs:
 
       - name: Audit formula
         run: |
-          brew audit --strict dirstral/tap/dir2mcp-full
+          brew audit --strict elsefind/tap/dir2mcp-full
 
   install-macos:
     strategy:
@@ -81,14 +81,14 @@ jobs:
 
       - name: Tap local checkout
         run: |
-          brew untap dirstral/tap || true
-          brew tap dirstral/tap "$GITHUB_WORKSPACE"
+          brew untap elsefind/tap || true
+          brew tap elsefind/tap "$GITHUB_WORKSPACE"
           # Homebrew now refuses to load formulae from non-official taps
           # unless they are explicitly trusted. Older runner images may not
           # have `brew trust` yet, so fall back to disabling the requirement
           # for the rest of the job on those images.
           if brew help trust >/dev/null 2>&1; then
-            brew trust dirstral/tap
+            brew trust elsefind/tap
           else
             echo "HOMEBREW_NO_REQUIRE_TAP_TRUST=1" >> "$GITHUB_ENV"
           fi
@@ -108,7 +108,7 @@ jobs:
               *openssl@1.1*) rm -f /opt/homebrew/bin/openssl ;;
             esac
           fi
-          brew install --formula "dirstral/tap/${{ matrix.formula }}"
+          brew install --formula "elsefind/tap/${{ matrix.formula }}"
 
       - name: Smoke version
         run: |
@@ -121,7 +121,7 @@ jobs:
           # dylib breaks) but NEVER loads the layout model, so it cannot catch an
           # out-of-date transformers (rt_detr_v2) or an empty-output break —
           # exactly how those shipped. Also convert a tiny fixture PDF so a
-          # present-but-broken docling fails CI instead of shipping (dirstral/dir2mcp#372).
+          # present-but-broken docling fails CI instead of shipping (elsefind/dir2mcp#372).
           DOCLING="$(brew --prefix)"/opt/dir2mcp-full/libexec/docling-venv/bin/docling
           "$DOCLING" --version
           out="$(mktemp -d)"
@@ -156,21 +156,21 @@ jobs:
 
       - name: Tap local checkout
         run: |
-          brew untap dirstral/tap || true
-          brew tap dirstral/tap "$GITHUB_WORKSPACE"
+          brew untap elsefind/tap || true
+          brew tap elsefind/tap "$GITHUB_WORKSPACE"
           # Homebrew now refuses to load formulae from non-official taps
           # unless they are explicitly trusted. Older runner images may not
           # have `brew trust` yet, so fall back to disabling the requirement
           # for the rest of the job on those images.
           if brew help trust >/dev/null 2>&1; then
-            brew trust dirstral/tap
+            brew trust elsefind/tap
           else
             echo "HOMEBREW_NO_REQUIRE_TAP_TRUST=1" >> "$GITHUB_ENV"
           fi
 
       - name: Install formula
         run: |
-          brew install --formula "dirstral/tap/${{ matrix.formula }}"
+          brew install --formula "elsefind/tap/${{ matrix.formula }}"
 
       - name: Smoke version
         run: |
@@ -183,7 +183,7 @@ jobs:
           # (catches ABI/linkage breaks; the Linux post_install rpath fix,
           # homebrew-tap#22, is what makes the import pass) but never loads the
           # layout model. Convert a tiny fixture PDF too so an out-of-date
-          # transformers (rt_detr_v2) or empty-output break fails CI (dirstral/dir2mcp#372).
+          # transformers (rt_detr_v2) or empty-output break fails CI (elsefind/dir2mcp#372).
           DOCLING="$(brew --prefix)"/opt/dir2mcp-full/libexec/docling-venv/bin/docling
           "$DOCLING" --version
           out="$(mktemp -d)"
