@@ -34,7 +34,7 @@ class Elsefind < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/elsefind version")
+    assert_match version.to_s, shell_output("#{bin}/elsefind --version")
     system bin/"elsefind", "demo", "--check", "--port", free_port.to_s
   end
 end
