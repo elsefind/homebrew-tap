@@ -1,6 +1,6 @@
 # homebrew-tap
 
-Elsefind Homebrew tap for [dir2mcp](https://github.com/elsefind/dir2mcp) — index any local directory and serve it as a private MCP knowledge server.
+Homebrew formulas for the [Elsefind CLI](https://github.com/elsefind/elsefind-cli) and the [dir2mcp server](https://github.com/elsefind/dir2mcp).
 
 ## Install
 
@@ -15,7 +15,18 @@ the sibling `dir2mcp-full` formula while resolving, so **the lean install fails
 too** without it (#42). Older Homebrew has no `trust` subcommand and needs
 nothing here.
 
-Install the MCP server (lean binary):
+To search three sample archives on your computer, run
+
+```sh
+brew install elsefind/tap/elsefind
+elsefind demo
+```
+
+This installs the Elsefind CLI, the lean `dir2mcp` server and Python 3.
+Open the local URL printed by the demo. Press Ctrl-C to stop the servers
+and delete the temporary data. For an automated check, run `elsefind demo --check`.
+
+To install just the lean MCP server, run
 
 ```sh
 brew install dir2mcp
@@ -53,7 +64,6 @@ bulk is an isolated Python 3.12 environment with docling, torch, torchvision,
 scipy and shapely. Choose the lean track unless you need document extraction.
 
 The historical `dirstral` formula installs the pre-split terminal client.
-For federated search, [build the Elsefind CLI from source](https://github.com/elsefind/elsefind-cli#build-from-source).
 To install the older client, run
 
 ```sh
@@ -92,6 +102,7 @@ and accept that the build is unsandboxed either way.
 ## Upgrade
 
 ```sh
+brew upgrade elsefind
 brew upgrade dir2mcp
 brew upgrade dirstral
 ```
@@ -100,10 +111,11 @@ brew upgrade dirstral
 
 | Formula | Description |
 |---------|-------------|
+| `elsefind` | Search across independent archives and launch the three-archive demo. |
 | `dir2mcp` | Index any local directory and serve it as a private MCP knowledge server with RAG, citations, and optional x402 payment gating. |
 | `dir2mcp-full` | Full runtime variant of `dir2mcp` that bundles an isolated Python Docling environment for document ingestion. |
 | `dirstral` | Interactive TUI client for dir2mcp knowledge bases. |
 
 ## Source
 
-Releases are built and published automatically by [GoReleaser](https://goreleaser.com) from the [dir2mcp](https://github.com/elsefind/dir2mcp) repository on every version tag.
+Download releases and checksums from [elsefind-cli](https://github.com/elsefind/elsefind-cli/releases) and [dir2mcp](https://github.com/elsefind/dir2mcp/releases).
