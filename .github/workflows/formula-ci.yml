@@ -42,7 +42,7 @@ jobs:
 
       - name: Audit formula
         run: |
-          brew audit --strict elsefind/tap/dir2mcp-full
+          brew audit --strict elsefind/tap/dir2mcp-full elsefind/tap/elsefind
 
   install-macos:
     strategy:
@@ -66,6 +66,8 @@ jobs:
             formula: dir2mcp
           - os: macos-26
             formula: dir2mcp
+          - os: macos-26
+            formula: elsefind
           - os: macos-15
             formula: dir2mcp-full
           - os: macos-26
@@ -114,6 +116,10 @@ jobs:
         run: |
           dir2mcp version
 
+      - name: Test Elsefind and run the local demo
+        if: matrix.formula == 'elsefind'
+        run: brew test elsefind/tap/elsefind
+
       - name: Docling smoke (full only)
         if: matrix.formula == 'dir2mcp-full'
         run: |
@@ -145,7 +151,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        formula: [dir2mcp, dir2mcp-full]
+        formula: [dir2mcp, dir2mcp-full, elsefind]
     steps:
       - uses: actions/checkout@v4
 
@@ -175,6 +181,10 @@ jobs:
       - name: Smoke version
         run: |
           dir2mcp version
+
+      - name: Test Elsefind and run the local demo
+        if: matrix.formula == 'elsefind'
+        run: brew test elsefind/tap/elsefind
 
       - name: Docling smoke (full only)
         if: matrix.formula == 'dir2mcp-full'
